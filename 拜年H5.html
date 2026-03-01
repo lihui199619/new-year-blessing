@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>马年大吉 · 新春拜年</title>
+    <style>
+        :root {
+            --primary-red: #C41E3A;
+            --deep-red: #8B0000;
+            --gold: #FFD700;
+            --gold-light: #FFEC8B;
+            --cream: #FFF8DC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            font-family: "Microsoft YaHei", "微软雅黑", "SimSun", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #8B0000 0%, #C41E3A 50%, #A52A2A 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* 顶部灯笼 */
+        .lanterns {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .lantern {
+            position: absolute;
+            top: 10px;
+            width: 50px;
+            height: 70px;
+            animation: swing 3s ease-in-out infinite;
+        }
+
+        .lantern:nth-child(1) { left: 5%; }
+        .lantern:nth-child(2) { left: 50%; transform: translateX(-50%); width: 60px; height: 85px; }
+        .lantern:nth-child(3) { right: 5%; }
+
+        .lantern-body {
+            width: 100%;
+            height: 55px;
+            background: radial-gradient(ellipse at center top, #ff6b6b 0%, #cc0000 60%, #800000 100%);
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+        }
+
+        .lantern:nth-child(2) .lantern-body {
+            height: 65px;
+        }
+
+        .lantern-body::before {
+            content: '福';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 22px;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .lantern:nth-child(2) .lantern-body::before {
+            font-size: 26px;
+        }
+
+        .lantern-string {
+            width: 3px;
+            height: 15px;
+            background: var(--gold);
+            margin: 0 auto;
+        }
+
+        .lantern-bottom {
+            width: 25px;
+            height: 15px;
+            background: linear-gradient(180deg, var(--gold) 0%, #B8860B 100%);
+            margin: -3px auto 0;
+            border-radius: 0 0 50% 50%;
+            clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        .lantern:nth-child(2) {
+            animation-name: swing-center;
+        }
+
+        @keyframes swing-center {
+            0%, 100% { transform: translateX(-50%) rotate(-3deg); }
+            50% { transform: translateX(-50%) rotate(3deg); }
+        }
+
+        /* 主内容 */
+        .container {
+            position: relative;
+            z-index: 5;
+            padding: 130px 15px 40px;
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        /* 标题 */
+        .title {
+            margin-bottom: 30px;
+        }
+
+        .title-main {
+            font-size: 42px;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            letter-spacing: 12px;
+        }
+
+        .title-year {
+            font-size: 80px;
+            font-weight: bold;
+            color: var(--gold-light);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+        }
+
+        /* 祝福卡片 */
+        .blessing-card {
+            background: linear-gradient(145deg, #FFF8DC 0%, #FFE4B5 100%);
+            border: 4px solid var(--gold);
+            border-radius: 15px;
+            padding: 25px 20px;
+            max-width: 400px;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .blessing-card::before,
+        .blessing-card::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 3px solid var(--gold);
+        }
+
+        .blessing-card::before {
+            top: -6px;
+            left: -6px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .blessing-card::after {
+            bottom: -6px;
+            right: -6px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .blessing-card {
+            position: relative;
+        }
+
+        /* 马年吉祥物 */
+        .horse-mascot {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .blessing-text {
+            font-size: 20px;
+            color: var(--deep-red);
+            line-height: 1.8;
+        }
+
+        .blessing-name {
+            font-size: 16px;
+            color: #333;
+            margin-top: 15px;
+        }
+
+        /* 按钮 */
+        .btn-bless {
+            display: inline-block;
+            padding: 12px 40px;
+            font-size: 20px;
+            background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 50%, #DAA520 100%);
+            color: var(--deep-red);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            font-family: inherit;
+        }
+
+        .btn-bless:hover {
+            transform: scale(1.05);
+        }
+
+        /* 底部装饰 */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--gold) 0px,
+                var(--gold) 8px,
+                transparent 8px,
+                transparent 16px
+            );
+            opacity: 0.3;
+            z-index: 10;
+        }
+
+        /* 烟花 */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 飘落装饰 */
+        .falling-decor {
+            position: fixed;
+            top: -30px;
+            font-size: 24px;
+            z-index: 2;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* 弹窗 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #fff 0%, var(--cream) 100%);
+            border: 4px solid var(--gold);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            max-width: 85%;
+            position: relative;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+
+        .modal-text {
+            font-size: 18px;
+            color: var(--deep-red);
+            line-height: 1.8;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 5px;
+            right: 12px;
+            font-size: 28px;
+            color: var(--gold);
+            cursor: pointer;
+        }
+
+        /* 响应式 */
+        @media (max-width: 480px) {
+            .title-main {
+                font-size: 28px;
+                letter-spacing: 6px;
+            }
+            .title-year {
+                font-size: 56px;
+            }
+            .blessing-text {
+                font-size: 16px;
+            }
+            .lantern {
+                width: 40px;
+                height: 55px;
+            }
+            .lantern:nth-child(2) {
+                width: 48px;
+                height: 68px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 烟花画布 -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- 顶部灯笼 -->
+    <div class="lanterns">
+        <div class="lantern">
+            <div class="lantern-string"></div>
+            <div class="lantern-body"></div>
+            <div class="lantern-bottom"></div>
+        </div>
+        <div class="lantern">
+            <div class="lantern-string"></div>
+            <div class="lantern-body"></div>
+            <div class="lantern-bottom"></div>
+        </div>
+        <div class="lantern">
+            <div class="lantern-string"></div>
+            <div class="lantern-body"></div>
+            <div class="lantern-bottom"></div>
+        </div>
+    </div>
+
+    <!-- 主体内容 -->
+    <div class="container">
+        <div class="title">
+            <div class="title-main">新 春 快 乐</div>
+            <div class="title-year">2026</div>
+        </div>
+
+        <div class="blessing-card">
+            <!-- 马年吉祥物 -->
+            <svg class="horse-mascot" viewBox="0 0 100 100">
+                <!-- 马身 -->
+                <ellipse cx="50" cy="60" rx="30" ry="20" fill="#8B4513"/>
+                <!-- 马腿 -->
+                <rect x="30" y="75" width="8" height="20" rx="3" fill="#8B4513"/>
+                <rect x="45" y="78" width="8" height="18" rx="3" fill="#8B4513"/>
+                <rect x="60" y="75" width="8" height="20" rx="3" fill="#8B4513"/>
+                <rect x="72" y="78" width="8" height="18" rx="3" fill="#8B4513"/>
+                <!-- 马头 -->
+                <ellipse cx="25" cy="45" rx="18" ry="22" fill="#A0522D"/>
+                <!-- 马鬃 -->
+                <path d="M15 25 Q20 35 18 50" stroke="#5D3A1A" stroke-width="4" fill="none"/>
+                <path d="M20 22 Q25 32 23 48" stroke="#5D3A1A" stroke-width="3" fill="none"/>
+                <path d="M25 20 Q28 30 27 45" stroke="#5D3A1A" stroke-width="3" fill="none"/>
+                <!-- 马耳 -->
+                <ellipse cx="18" cy="22" rx="4" ry="8" fill="#A0522D"/>
+                <!-- 眼睛 -->
+                <circle cx="20" cy="42" r="4" fill="#fff"/>
+                <circle cx="20" cy="42" r="2" fill="#000"/>
+                <!-- 鼻子 -->
+                <ellipse cx="10" cy="52" rx="4" ry="3" fill="#5D3A1A"/>
+                <!-- 嘴巴 -->
+                <path d="M8 55 Q12 58 15 55" stroke="#5D3A1A" stroke-width="2" fill="none"/>
+                <!-- 尾巴 -->
+                <path d="M80 55 Q95 45 90 65" stroke="#5D3A1A" stroke-width="4" fill="none"/>
+                <circle cx="90" cy="65" r="5" fill="#5D3A1A"/>
+                <!-- 马蹄 -->
+                <ellipse cx="34" cy="95" rx="6" ry="3" fill="#5D3A1A"/>
+                <ellipse cx="76" cy="95" rx="6" ry="3" fill="#5D3A1A"/>
+                <!-- 装饰 - 铜钱 -->
+                <circle cx="70" cy="40" r="10" fill="#FFD700"/>
+                <text x="70" y="44" text-anchor="middle" font-size="10" fill="#B8860B">福</text>
+            </svg>
+
+            <div class="blessing-text">
+                万马奔腾迎新春，<br>
+                祝福声声暖人心。<br>
+                愿君马到成功日，<br>
+                万事如意满乾坤！
+            </div>
+            <div class="blessing-name">—— 给您拜年啦</div>
+        </div>
+
+        <button class="btn-bless" onclick="showBlessing()">开启祝福</button>
+    </div>
+
+    <div class="bottom-bar"></div>
+
+    <!-- 祝福弹窗 -->
+    <div class="modal" id="blessingModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-title">🎊 新春大吉 🎊</div>
+            <div class="modal-text">
+                🐴 马年大吉，鸿运当头！<br><br>
+                🎉 恭喜发财，红包拿来！<br><br>
+                🍊 心想事成，万事如意！
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 烟花效果
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 10,
+                    y: (Math.random() - 0.5) * 10
+                };
+                this.alpha = 1;
+                this.decay = Math.random() * 0.02 + 0.015;
+                this.gravity = 0.15;
+            }
+
+            update() {
+                this.velocity.y += this.gravity;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= this.decay;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 4, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createFirework(x, y) {
+            const colors = ['#FFD700', '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD', '#FFA500'];
+            for (let i = 0; i < 60; i++) {
+                particles.push(new Particle(x, y, colors[Math.floor(Math.random() * colors.length)]));
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles = particles.filter(p => p.alpha > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        // 定时放烟花
+        setInterval(() => {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height * 0.5;
+            createFirework(x, y);
+        }, 2000);
+
+        // 飘落装饰
+        const decorations = ['🧧', '✨', '🎊', '🌟', '💫'];
+        function createFallingDecor() {
+            const decor = document.createElement('div');
+            decor.className = 'falling-decor';
+            decor.textContent = decorations[Math.floor(Math.random() * decorations.length)];
+            decor.style.left = Math.random() * 100 + 'vw';
+            decor.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            document.body.appendChild(decor);
+
+            setTimeout(() => {
+                decor.remove();
+            }, 8000);
+        }
+
+        setInterval(createFallingDecor, 800);
+
+        // 祝福弹窗
+        function showBlessing() {
+            document.getElementById('blessingModal').classList.add('show');
+            createFirework(canvas.width / 2, canvas.height / 3);
+            setTimeout(() => {
+                createFirework(canvas.width / 3, canvas.height / 4);
+                createFirework(canvas.width * 2/3, canvas.height / 4);
+            }, 200);
+        }
+
+        function closeModal() {
+            document.getElementById('blessingModal').classList.remove('show');
+        }
+
+        document.getElementById('blessingModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // 开始动画
+        animate();
+    </script>
+</body>
+</html>
